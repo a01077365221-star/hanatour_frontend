@@ -1,0 +1,16 @@
+@charset "utf-8";
+@import "./App.scss";
+body{
+    color: $fontColor;
+    font-family: $baseFont;
+}
+
+a{
+    color: $fontColor;
+    font-size: $baseFontSize;
+    text-decoration: none;
+}
+
+ul,li,ol {
+    list-style: none;
+}

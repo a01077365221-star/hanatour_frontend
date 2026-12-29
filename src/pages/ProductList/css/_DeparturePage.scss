@@ -1,0 +1,416 @@
+@use '../../../layout/css/App';
+// _DeparturePage
+
+@mixin btnBackGround {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+button {
+  @include btnBackGround;
+}
+
+.departureArea {
+  background-color: #F2F4F7;
+  border-radius: 5px;
+  height: 100%;
+  margin-top: 25px;
+
+  padding: 20px 20px 30px;
+}
+
+// 달력
+.calenderArea {
+  .calenderTop {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+
+    button {
+      font-size: 20px;
+    }
+  }
+
+  .calenderBottom {
+    width: 90%;
+    margin: 10px auto;
+    display: flex;
+    align-items: center;
+    padding: 16px 12px;
+    background: App.$whiteColor;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+
+    >button {
+      flex: none;
+      padding: 0 8px;
+      font-size: 20px;
+    }
+
+    >ul {
+      flex: 1;
+      display: flex;
+      min-width: 0; // ul이 내용물만큼 늘어나지 않게
+      overflow: hidden;
+
+      >li {
+        flex: 1 0 50px; // 50px보다 작아지는 건 X
+        text-align: center;
+        font-size: 16px;
+        word-break: keep-all;
+
+        .week {
+          padding-bottom: 12px;
+        }
+
+        // 연보라 띠 (날짜 줄에만)
+        .day {
+          display: flex;
+          justify-content: center;
+          padding: 3px 0;
+          background: #e9e0fb;
+
+          span {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+          }
+        }
+
+        .price {
+          margin-top: 6px;
+          font-size: 13px;
+        }
+
+        // 띠의 양 끝만 둥글게
+        &:first-child .day {
+          border-radius: 50px 0 0 50px;
+        }
+
+        &:last-child .day {
+          border-radius: 0 50px 50px 0;
+        }
+
+        // 토/일은 요일과 날짜만 빨간색
+        &.weekend .week,
+        &.weekend .day {
+          color: #e03131;
+        }
+
+        // 선택된 날 (보라 원)
+        &.active .day span {
+          background: App.$mainColor1;
+          color: App.$whiteColor;
+        }
+
+        // 최저가 가격은 빨간색
+        &.lowest .price {
+          color: #e03131;
+        }
+      }
+    }
+  }
+}
+
+.depList {
+  display: flex;
+  width: 90%;
+  margin: 20px auto 20px;
+  align-items: center;
+  justify-content: space-between;
+
+  ul {
+    display: flex;
+    align-items: center;
+
+    li:first-child {
+      padding-right: 10px;
+      border-right: 1px solid #333;
+      margin: 10px;
+    }
+    li{
+      select{
+        height: 30px;
+      }
+    }
+  }
+}
+
+.depPackageList {
+  >ul {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .depItem {
+    padding: 24px 26px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    background: App.$whiteColor;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+    .tm_only {
+      display: none;
+    }
+
+    // 제목 + 가격
+    .depHead {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+
+      h4 {
+        flex: 1;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1.5;
+        word-break: keep-all;
+      }
+
+      .price {
+        flex: none;
+        font-size: 24px;
+        font-weight: bold;
+
+        span {
+          font-size: 14px;
+          font-weight: normal;
+        }
+      }
+    }
+
+    // 아래: 정보 + 버튼
+    .depBody {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 36px;
+    }
+
+    .depInfo {
+      font-size: 13px;
+      color: #333;
+
+      li {
+        display: flex;
+        align-items: center;
+        line-height: 1.1;
+        gap: 10px;
+        word-break: keep-all;
+      }
+
+      li+li {
+        margin-top: 10px;
+      }
+
+      svg {
+        width: 14px;
+        color: #666;
+      }
+
+      // 항공사 아이콘 (주황 사각형)
+      .airIcon {
+        display: grid;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        background: #f26522;
+
+        svg {
+          width: 10px;
+          color: App.$whiteColor;
+        }
+      }
+    }
+
+    // 찜 + 상세 버튼
+    .depActions {
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+
+      .btn_wish {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        flex-shrink: 0;
+
+        .wishTag {
+          position: relative;
+          padding: 3px 10px;
+          border-radius: 4px;
+          background: #e6dcfa;
+          color: App.$mainColor1;
+          font-size: 12px;
+          white-space: nowrap;
+
+          &::after {
+            // 말풍선 꼬리
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #e6dcfa;
+          }
+        }
+
+        svg {
+          width: 28px;
+          height: 28px;
+          color: #ccc;
+          transition: color .2s;
+        }
+
+        &.active svg {
+          color: App.$mainColor1;
+        }
+      }
+
+      .btn_detail {
+        display: inline-block;
+        padding: 12px 28px;
+        border-radius: 50px;
+        background: App.$mainColor1;
+        color: App.$whiteColor;
+        font-size: 14px;
+        text-decoration: none;
+      }
+    }
+  }
+}
+.wishPopup {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 90%;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 22px 24px;
+  border-radius: 12px;
+  background: #666;
+  color: App.$whiteColor;
+
+  .checkIcon {
+    flex-shrink: 0;
+    font-size: 26px;
+    color: #4a9cff;
+  }
+
+  p {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .closeBtn {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    color: App.$whiteColor;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .goBtn {
+    align-self: flex-end;
+    margin-left: auto;
+    padding: 8px 22px;
+    border: none;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, .25);
+    color: App.$whiteColor;
+    font-size: 15px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+}
+
+// 3초 기다렸다가 0.5초 동안 사라짐
+@keyframes toastFade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .wishPopup {
+    bottom: 80px;// 하단 탭바 위로 (높이에 맞게 조절)
+    animation: toastFade .5s ease 3s forwards;
+
+    .closeBtn { display: none; }
+  }
+}
+
+// PC에서는 숨김
+.depPackageList .depItem .price_bar {
+  display: none;
+}
+
+@media screen and (max-width: 1024px) {
+  .depPackageList {
+    >ul {
+      margin: 0 3%;
+      padding-bottom: 50px;
+    }
+
+    .depItem {
+      .depHead .price {
+        display: none;
+      }
+
+      .depBody {
+        margin-top: 28px;
+
+        .depActions {
+          button {
+            padding: 0;
+          }
+
+          a {
+            display: none;
+          }
+        }
+      }
+
+      .price_bar {
+        // 하단 회색 바
+        display: block;
+        margin: 24px -26px -24px;
+        padding: 18px 26px;
+        border-radius: 0 0 12px 12px;
+        background: #e4e4e4;
+        font-size: 14px;
+
+        strong {
+          margin: 0 4px;
+          font-size: 22px;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+}

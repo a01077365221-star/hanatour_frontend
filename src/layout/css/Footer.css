@@ -1,0 +1,270 @@
+@charset "UTF-8";
+.footer {
+  border-top: 1px solid #848484;
+  font-size: 13px;
+  color: #333333;
+}
+
+.footer a {
+  font-size: 13px;
+}
+
+.footer b {
+  font-weight: bold;
+}
+
+.footerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.toggleArrow {
+  display: none;
+}
+
+.footerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footerNav {
+  width: 700px;
+  padding: 20px 0px 20px 0px;
+}
+
+.footerNav > ul {
+  display: flex;
+  gap: 10px;
+}
+.footerNav > ul a {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.footer li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footerNav .bar {
+  color: #848484;
+}
+
+.footerSns img {
+  width: 28px;
+  height: 28px;
+  margin-left: 20px;
+}
+
+.footerMiddle {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.footerCompany {
+  line-height: 2;
+}
+
+.footerCompany .bar {
+  margin: 0 8px;
+  color: #848484;
+}
+
+.footerContact {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 30px 10px 0px;
+}
+
+.footerNotice {
+  line-height: 2;
+  margin: 20px 0;
+}
+.footerNotice .indentLine {
+  padding-left: 15px;
+}
+
+.footerCopyright {
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.footerEscrow {
+  padding-top: 10px;
+}
+.footerEscrow p:first-child {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.footerEscrow p:nth-child(2) {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #333333;
+  margin-bottom: 10px;
+}
+.footerEscrow a {
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.footerAwards {
+  display: flex;
+  justify-content: space-between;
+}
+.footerAwards img {
+  width: 50px;
+}
+.footerAwards .footerAwardsLeft {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.footerAwards .footerAwardsLeft .awardItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  line-height: 1.3;
+}
+.footerAwards .footerAwardsRight > img {
+  margin-left: 20px;
+}
+
+.footerQuickBar, .footerSnsTablet {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .footerTop .footerSns {
+    display: none;
+  }
+  .footerSnsTablet {
+    display: block;
+    width: 100%;
+  }
+  .footerSnsTablet img {
+    margin: 5px 20px 16px 0 !important;
+  }
+  .footerInner {
+    padding: 0 20px 120px;
+  }
+  .companyToggle {
+    cursor: pointer;
+  }
+  .companyDetails, .footerContact {
+    display: none;
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  .companyDetails.isOpen, .footerContact.isOpen {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    animation: companyFadeIn 0.22s ease;
+  }
+  .toggleArrow {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 13px;
+  }
+  .footerQuickBar {
+    display: flex;
+    border-bottom: 1px solid #848484;
+  }
+  .footerQuickBar .quickItem {
+    width: 50%;
+    flex: 1;
+    text-align: center;
+    padding: 14px 10px;
+  }
+  .footerQuickBar .quickItem a {
+    font-size: 16px;
+  }
+  .footerQuickBar .quickItem:first-child {
+    border-right: 1px solid #848484;
+  }
+  .footerTop {
+    display: block;
+  }
+  .footerNav {
+    width: 100%;
+    padding: 16px 0;
+  }
+  .footerNav > ul {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .footerNav span {
+    display: none;
+  }
+  .footerNav li {
+    display: flex;
+    align-items: center;
+  }
+  .footerNav li:not(:last-child)::after {
+    content: "·";
+    margin-right: 6px;
+    color: #848484;
+  }
+  .footerSns {
+    width: 100%;
+  }
+  .footerSns img {
+    margin: 20px 20px 20px 0px;
+  }
+  .footerMiddle {
+    display: block;
+  }
+  .footerNotice {
+    margin: 5px 0;
+    line-height: 1.8;
+  }
+  .footerEscrow {
+    margin-bottom: 25px;
+  }
+}
+@media (max-width: 767px) {
+  .footerAwards {
+    width: 100%;
+    display: block;
+  }
+  .footerAwards .footerAwardsLeft {
+    display: block;
+  }
+  .footerAwards .footerAwardsRight > img {
+    margin-left: 0;
+    padding-right: 10px;
+    width: 40px;
+  }
+  .footerNav > ul {
+    gap: 5px;
+  }
+  .footerNotice .indentLine {
+    padding-left: 0px;
+  }
+  .footerCopyright {
+    font-size: 11px;
+  }
+}
+@keyframes companyFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}/*# sourceMappingURL=Footer.css.map */

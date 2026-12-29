@@ -1,0 +1,206 @@
+// 상품목록 페이지
+// _*.scss를 쓰는 이유로는 _가 들어가는 파일은 css로 컴파일 되지 않고, 예시로 _PackageItem과 같은 경우는 어차피 ProductList.scss에 넣을거기 때문에 ProductListfmf 컴파일 하면 PackageItem의 css가 그대로 합쳐짐(파일 줄이기)
+//use 사용시 겹치는 서식 있으면 아래에 적힌 파일로 덮이게됨 (주의)
+
+@use '../../layout/css/App.scss';
+@use '../ProductList/css/PackageItem';
+@use '../ProductList/css/FilterSide';
+@use '../ProductList/css/DeparturePage';
+
+.productList {
+  box-sizing: border-box;
+  max-width: App.$baseWidth;
+  margin: 0 auto;
+
+  //  제목 부분
+  .productListTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid App.$mainColor1;
+
+    >h2 {
+      font-weight: bold;
+      font-size: 30px;
+    }
+
+    .moText {
+      display: none;
+    }
+
+    .listSelect {
+      display: flex;
+      gap: 8px;
+    }
+
+    .listInfo {
+      border: 1px solid App.$mainColor1;
+      border-radius: 4px;
+      padding: 10px 14px;
+
+      .dropdownBtn {
+        font-size: 18px;
+      }
+
+      @media screen and (max-width: 1024px) {
+        padding: 5px 6px;
+
+        .dropdownBtn {
+          font-size: 1rem;
+        }
+      }
+    }
+
+    .listInfo.start {
+      width: 200px;
+
+      @media screen and (min-width: 1025px) {
+        &.open {
+          border-color: App.$mainColor1;
+          border-bottom-color: transparent;
+          border-bottom-left-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+    }
+
+    @media screen and (max-width: 1024px) {
+      .pcText {
+        display: none;
+      }
+
+      .moText {
+        display: inline;
+      }
+
+      .listSelect {
+        width: 100%;
+      }
+
+      .listInfo {
+        min-width: 0;
+      }
+
+      .listInfo.start {
+        width: auto;
+      }
+
+      flex-direction: column;
+      justify-content: left;
+      align-items: start;
+      gap: 20px;
+
+      border-bottom: none; // 오사카 아래 선 제거
+      padding-bottom: 12px;
+    }
+  }
+
+  .productListBody {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding-top: 24px;
+
+    >.productListMain {
+
+      // 일본 입국~
+      >.entryRequire {
+        background-color: #ECECEC;
+        width: 100%;
+        border-radius: 3px;
+        padding: 17px 0;
+        text-align: center;
+
+        >p {
+          span {
+            font-weight: bold;
+          }
+        }
+      }
+
+      .sortBar {
+        .sortMo {
+          display: none;
+        }
+
+        display: flex;
+        justify-content: space-between;
+        padding: 20px 0 15px;
+        border-bottom: 2px solid App.$grayColor;
+
+        span {
+          font-weight: bold;
+
+          strong {
+            margin-left: 5px;
+            color: App.$mainColor1;
+          }
+        }
+
+        .sort {
+          font-size: 15px;
+          display: flex;
+          gap: 10px;
+
+          li {
+            cursor: pointer;
+
+            button {
+              font-weight: 500;
+              font-size: 15px;
+
+              &.active {
+                color: App.$mainColor1;
+              }
+            }
+          }
+        }
+
+        @media screen and (max-width: 1024px) {
+          align-items: center;
+
+          .sort {
+            display: none;
+          }
+
+          .sortMo {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            background: transparent;
+            border: none;
+            font-size: 15px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .productList {
+    padding: 0 5%;
+
+    .productListBody {
+      display: flex;
+      flex-direction: column; // 필터 위, 목록 아래
+      align-items: stretch;
+      padding-top: 0px;
+    }
+
+    .productFilter {
+      padding-bottom: 20px;
+      border-bottom: 10px solid #ddd;
+      margin-bottom: 20px;
+      margin-left: -5%;
+      margin-right: -5%;
+      padding-left: 5%;
+      padding-right: 5%;
+    }
+  }
+}
