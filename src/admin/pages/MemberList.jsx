@@ -9,7 +9,7 @@ function MemberList() {
   //2. 회원목록 리스트 조회
   const loadData =()=>{
     axios
-    .get('http://localhost:9070/members')
+    .get('https://port-0-hanatour-backend-my8bzn1o5cb350be.sel3.cloudtype.app/members')
     //요청 성공시
     .then(res => {
       setMembers(res.data);

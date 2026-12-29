@@ -12,7 +12,7 @@ function ADProductList() {
 
   // 1. 상품 리스트 조회하기(출력)
   const loadData = () => {
-    axios.get('http://localhost:9070/packages')
+    axios.get('https://port-0-hanatour-backend-my8bzn1o5cb350be.sel3.cloudtype.app/packages')
       .then(res => {
         setData(res.data);
         console.log(res.data);
@@ -27,7 +27,7 @@ function ADProductList() {
 
   const deleteData = (package_id) => {
     if (window.confirm('정말 삭제하시겠습니까?')) {
-      axios.delete(`http://localhost:9070/packages/${package_id}`)
+      axios.delete(`https://port-0-hanatour-backend-my8bzn1o5cb350be.sel3.cloudtype.app/packages/${package_id}`)
         .then(() => {
           alert('데이터가 성공적으로 삭제되었습니다.');
           loadData(); //데이터 삭제가 이루어지면 목록을 다시 갱신
@@ -63,7 +63,7 @@ function ADProductList() {
           <tr key={item.package_id}>
             <td>{item.package_id}</td>
             <td className='thumb'>
-              <img src={`http://localhost:9070/uploads/${item.thumbnail}`} alt={item.title} />
+              <img src={`https://port-0-hanatour-backend-my8bzn1o5cb350be.sel3.cloudtype.app/uploads/${item.thumbnail}`} alt={item.title} />
             </td>
             <td>{item.region_code}</td>
             <td>{item.type}</td>

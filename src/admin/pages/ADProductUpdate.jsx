@@ -29,7 +29,7 @@ function ADProductUpdate() {
 
   // [수정 페이지 추가] 처음 들어왔을 때 기존 상품 정보 불러와서 입력칸 채우기
   useEffect(() => {
-    axios.get(`http://localhost:9070/packages/${package_id}`)
+    axios.get(`https://port-0-hanatour-backend-my8bzn1o5cb350be.sel3.cloudtype.app/packages/${package_id}`)
       .then((res) => {
         const item = res.data;
         setForm({
@@ -74,7 +74,7 @@ function ADProductUpdate() {
     if (file) formData.append('thumbnail', file);
 
     // 수정은 PUT + 주소에 상품 번호
-    axios.put(`http://localhost:9070/packages/${package_id}`, formData)
+    axios.put(`https://port-0-hanatour-backend-my8bzn1o5cb350be.sel3.cloudtype.app/packages/${package_id}`, formData)
       .then(() => {
         alert('상품 수정이 완료되었습니다.');
         navigate('/admin/adproducts');
