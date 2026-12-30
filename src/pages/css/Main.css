@@ -2093,7 +2093,7 @@
     font-size: 13px;
   }
   .timedealSection > .timedealInner > .timedealButtonPrev {
-    width: 28px;
+    width: 40px;
     order: 2;
     margin-top: 24px;
     cursor: pointer;
@@ -2115,7 +2115,7 @@
     color: #333333;
   }
   .timedealSection > .timedealInner > .timedealButtonNext {
-    width: 28px;
+    width: 40px;
     order: 4;
     margin-top: 24px;
     cursor: pointer;
@@ -2247,7 +2247,7 @@
   .localWrap .localInner > .abroadContentList,
   .localWrap .localInner > .localContentList {
     position: static;
-    width: 84%;
+    width: 91.86%;
     margin: 28px auto 0 auto;
     display: flex;
     justify-content: space-between;
@@ -2261,6 +2261,12 @@
   .localWrap .localInner > .abroadContentList > li,
   .localWrap .localInner > .localContentList > li {
     width: 32%;
+  }
+  .abroadButtonPrev,
+  .abroadButtonNext,
+  .localButtonPrev,
+  .localButtonNext {
+    display: none;
   }
   .magazineSection {
     width: 100%;

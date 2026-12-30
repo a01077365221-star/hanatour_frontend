@@ -1419,7 +1419,7 @@
   @include timedealResponsive($sectionPad: 40px 0,
     $titleFontSize: 22px,
     $titleMarginBottom: 20px,
-    $btnWidth: 28px,
+    $btnWidth: 40px,
     $ctrlMarginTop: 24px,
     $pagiMarginX: 28px,
     $pagiFontSize: 15px) {
@@ -1460,8 +1460,14 @@
     $pagiBottom: 12px,
     $titleTop: 8vw,
     $titleSize: clamp(18px, 4.5vw, 24px),
-    $listWidth: 84%,
+    $listWidth: 91.86%,
     $listMarginTop: 28px) {}
+  .abroadButtonPrev,
+  .abroadButtonNext,
+  .localButtonPrev,
+  .localButtonNext{
+    display:none;
+  }
 
   //Magazine 섹션 서식
   .magazineSection {
