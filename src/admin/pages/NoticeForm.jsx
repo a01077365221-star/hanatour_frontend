@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from "react-router";
 import axios from "axios";
 import "../css/Notice.scss";
 
-const API_URL = "https://port-0-hanatour-backend-my8bzn1o5cb350be.sel3.cloudtype.app/notices";
+const API_URL = "http://localhost:9070/notices";
 
 export default function NoticeForm() {
   const { id } = useParams();

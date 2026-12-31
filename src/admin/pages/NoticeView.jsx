@@ -7,7 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLink, faPencil } from "@fortawesome/free-solid-svg-icons";
 import { faUser, faTrashCan, faFileImage } from "@fortawesome/free-regular-svg-icons";
 
-const API_URL = "https://port-0-hanatour-backend-my8bzn1o5cb350be.sel3.cloudtype.app/notices";
+const API_URL = "http://localhost:9070/notices";
 
 export default function NoticeView() {
   const { id } = useParams();
@@ -139,6 +139,14 @@ export default function NoticeView() {
 
       <div className="noticeViewBody">
         <p>{notice.content}</p>
+        {notice.file_path && (
+          <p>
+            <img
+              src={`http://localhost:9070/uploads/${encodeURIComponent(notice.file_path)}`}
+              alt="공지사항 첨부 이미지"
+            />
+          </p>
+        )}
       </div>
 
       {(notice.link_url || notice.file_path) && (
@@ -157,7 +165,7 @@ export default function NoticeView() {
               <FontAwesomeIcon icon={faFileImage} />
               <span>첨부</span>
               <a
-                href={`https://port-0-hanatour-backend-my8bzn1o5cb350be.sel3.cloudtype.app/uploads/${encodeURIComponent(notice.file_path)}`}
+                href={`http://localhost:9070/uploads/${encodeURIComponent(notice.file_path)}`}
                 target="_blank"
                 rel="noreferrer"
               >

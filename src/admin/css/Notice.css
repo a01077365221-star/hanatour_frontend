@@ -67,7 +67,7 @@
   color: #111;
   text-decoration: none;
 }
-.adminNoticeList .adminBoardTable .noticeTitleLink:hover {
+.adminNoticeList .adminBoardTable .noticeTitleLink:hover .noticeTitleText {
   text-decoration: underline;
 }
 .adminNoticeList .adminBoardTable .colAuthor {
@@ -106,12 +106,13 @@
   color: #333;
   font-size: 13px;
   cursor: pointer;
+  border-radius: 4px;
 }
 .adminNoticeList .adminPagination .pageNumBtn.is-active,
 .adminNoticeList .adminPagination .pageNextBtn.is-active {
-  background: #777;
-  border-color: #777;
-  color: #fff;
+  background: #E9E4F3;
+  border-color: #E9E4F3;
+  color: #5E2BB8;
   font-weight: 700;
 }
 .adminNoticeList .adminPagination .pageNumBtn:disabled,
@@ -123,6 +124,29 @@
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.newBadge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+.clipIcon {
+  margin-left: 6px;
+  color: #888;
+  font-size: 13px;
+}
+
+.noticeTextareaContent {
+  font-family: inherit;
 }
 
 /* ==========================================

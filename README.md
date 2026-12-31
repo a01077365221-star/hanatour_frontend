@@ -35,7 +35,7 @@ npm test        # 테스트 실행
 
 ### 백엔드 서버 연동
 
-일부 사용자 기능과 관리자 페이지는 백엔드 서버(`https://port-0-hanatour-backend-my8bzn1o5cb350be.sel3.cloudtype.app`)와 통신합니다.
+일부 사용자 기능과 관리자 페이지는 백엔드 서버(`http://localhost:9070`)와 통신합니다.
 
 - 주요 API 엔드포인트:
   - 상품: `/packages`, `/packages/list/:city`, `/packages/:package_id`
